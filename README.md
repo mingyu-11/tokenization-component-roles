@@ -9,9 +9,7 @@ Department of Artificial Intelligence, Inha University
 <sub><sup>†</sup>Corresponding author</sub>
 
 [![NeurIPS 2026](https://img.shields.io/badge/NeurIPS-2026-6f42c1)](#citation)
-<!-- TODO before upload: add the OpenReview forum id, then uncomment
-[![Paper](https://img.shields.io/badge/Paper-OpenReview-8c1b13)](https://openreview.net/forum?id=FORUM_ID)
--->
+[![arXiv](https://img.shields.io/badge/arXiv-2611.31730-b31b1b)](https://arxiv.org/abs/2611.31730)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
@@ -20,10 +18,11 @@ Department of Artificial Intelligence, Inha University
   <img src="assets/fig3_component_roles.png" width="820" alt="Layer-1 attention and FFN deltas for PatchTST, iTransformer, CATS, and PatchTST at P=1">
 </p>
 
-**TL;DR.** In time series transformers, the sub-layer that makes temporal properties linearly decodable is allocated by the interaction of tokenization and architecture: the FFN under patch tokens (PatchTST), attention under variate tokens (iTransformer, in probing), the cross-attention path in CATS, and attention under single-scalar tokens, where the FFN adds little.
+**TL;DR.** In time series transformers, the sub-layer that makes temporal properties linearly decodable is allocated by the interaction of tokenization and architecture: the FFN under patch tokens (PatchTST), attention under variate tokens (iTransformer, in probing), the cross-attention path in CATS, and attention under single-scalar tokens (in probing), where the FFN adds little.
 
 ## News
 
+- **Nov 2026.** Paper on arXiv.
 - **Sep 2026.** Accepted to NeurIPS 2026.
 
 ## Overview
@@ -40,13 +39,13 @@ The framework targets models whose probed representations are read by a linear f
 
 ## Key findings
 
-Supervised models of 5 architectures, 8 long-term forecasting benchmarks:
+5 supervised models (3 architectures and 2 PatchTST variants), 8 long-term forecasting benchmarks:
 
-- **Patch tokens (PatchTST).** The FFN's gain exceeds attention's on all 8 datasets, with a 3.2× ratio of 8-dataset means.
-- **Without attention.** The FFN alone reaches nearly the same total gain, both when attention is removed from a trained model and when PatchTST is trained without it; the latter forecasts within a few percent of the full model.
-- **Variate tokens and cross-attention.** In probing, attention dominates under variate tokenization (iTransformer), and cross-attention carries nearly all feature transfer in CATS.
-- **Single-scalar tokens.** At P=1 the FFN is left with almost no constructed features, while a single additional time point per token (P=2) restores them.
-- **Forecasting side.** Activation patching, knockout, and training without attention establish component-level reliance and sufficiency, not where individual features are causally constructed.
+- **Patch tokens (PatchTST).** In probing, the FFN's gain exceeds attention's on all 8 datasets, and its 8-dataset mean is 3.2× attention's.
+- **Without attention.** The FFN alone reaches nearly the same total gain, both when attention is removed from a trained model and when PatchTST is trained without it, and the retrained model forecasts within a few percent of the full model.
+- **Variate tokens and cross-attention.** In probing, attention dominates under variate tokenization (iTransformer); in CATS, cross-attention is the only input path.
+- **Single-scalar tokens.** In a controlled manipulation of PatchTST, single-scalar tokens (P=1) nearly eliminate the FFN's construction, while one more point per token (P=2) restores it.
+- **Forecasting side.** Activation patching, knockout, and training without attention establish component-level reliance and sufficiency.
 
 ## Results at a glance
 
@@ -56,12 +55,17 @@ Layer-1 constructed-task deltas (volatility, diff energy, spectral entropy; 8-da
 |---|---|---:|---:|---|
 | PatchTST | patch | +6.4 | **+20.4** | FFN (3.2×) |
 | iTransformer | variate | **+13.8** | +5.5 | attention (2.5×) |
-| CATS | patch, cross-attention only | **44.2**\* | +2.5 | cross-attention |
-| PatchTST (P=1) | single time point | **+10.9** | +2.3 | attention; the FFN adds little |
+| CATS | patch, cross-attention only | **44.2**\* | +2.5 | cross-attention, the only input path |
+| PatchTST (P=1) | single scalar | **+10.9** | +2.3 | the FFN adds little; attention leads |
 
-\* For CATS the cross-attention entry is absolute accuracy, because its learnable queries start without per-instance input information.
+\* CATS cross-attention is reported as absolute accuracy, not as a delta, because the learnable queries start without per-instance input information. Its labels are those of the future patches the queries forecast.
 
+## Result files
 
+[`results/`](results) holds the data behind the paper's numbers, one folder per experiment (01 to 15, plus the
+model hyperparameters). [`results/README.md`](results/README.md) describes each folder and its files.
+
+The code will be added to this repository soon.
 
 ## Citation
 

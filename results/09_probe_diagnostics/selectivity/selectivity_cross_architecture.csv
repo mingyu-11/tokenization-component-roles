@@ -1,0 +1,5 @@
+arch,a_block,b_block,constructed_sel_delta_a,constructed_sel_delta_b,constructed_sel_delta_total,constructed_raw_delta_a,constructed_raw_delta_b,constructed_raw_delta_total,innate_stable_sel_delta_a,innate_stable_sel_delta_b,innate_all_sel_delta_a,innate_all_sel_delta_b,ctrl_embed,ctrl_a,ctrl_b,ctrl_max_drift
+patchtst,attn,ffn,6.37,20.33,26.71,6.36,20.35,26.71,0.11,0.04,1.72,5.53,25.319,25.307,25.328,0.021
+patchtst_noattn,attn(ablated),ffn,-0.07,27.46,27.38,-0.05,27.43,27.38,0.02,0.11,-0.02,7.46,25.319,25.339,25.318,0.021
+itransformer,attn,ffn,13.82,5.53,19.36,13.81,5.51,19.32,0.33,1.72,2.65,3.71,25.644,25.632,25.61,0.034
+cats,cross,ffn,-9.87,2.53,-7.34,-9.92,2.52,-7.39,-9.15,0.62,-10.55,1.04,25.396,25.353,25.346,0.05

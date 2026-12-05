@@ -1,0 +1,8 @@
+layer,n_datasets,control_random_mean,volatility_q4_sel_mean,volatility_q4_sel_std,diff_energy_q4_sel_mean,diff_energy_q4_sel_std,spectral_entropy_q4_sel_mean,spectral_entropy_q4_sel_std,trend_direction_sel_mean,trend_direction_sel_std,dominant_period_sel_mean,dominant_period_sel_std,slope_magnitude_q4_sel_mean,slope_magnitude_q4_sel_std,local_global_trend_sel_mean,local_global_trend_sel_std,change_point_sel_mean,change_point_sel_std
+embed,8,25.319,13.08,7.02,12.37,8.27,11.2,5.72,72.8,1.93,68.31,4.48,10.33,5.71,36.29,10.22,46.14,3.11
+1a_attn,8,25.307,19.18,12.24,20.03,12.82,16.56,9.06,72.3,2.54,68.43,4.47,16.87,10.91,37.01,10.12,50.0,6.27
+1b_ffn,8,25.328,43.38,22.62,36.71,18.34,36.68,16.45,71.55,3.2,69.42,4.58,38.87,20.87,36.9,10.13,62.51,10.73
+2a_attn,8,25.33,42.35,22.96,36.32,17.98,35.92,16.69,70.96,3.63,69.25,4.57,36.94,20.78,37.05,10.02,61.83,10.74
+2b_ffn,8,25.304,42.67,22.86,36.27,18.29,37.5,16.54,70.78,3.6,69.42,4.57,38.38,20.58,37.13,10.02,62.62,10.45
+3a_attn,8,25.301,41.49,22.73,35.52,18.11,36.26,16.62,70.52,3.62,69.26,4.56,36.73,19.81,37.31,10.1,61.97,10.34
+3b_ffn,8,25.318,41.75,21.54,35.33,17.57,36.41,16.59,70.23,3.69,69.25,4.55,37.66,18.36,37.35,10.17,62.93,9.09
