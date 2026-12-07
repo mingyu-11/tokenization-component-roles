@@ -1,4 +1,4 @@
-dataset,seed,enc_in,d_model,e_layers,n_test,base_mse,train_mse,dev_train_pct,pub_anchor,gate_ok,attn_off_mse,ffn_off_mse,pct_attn,pct_ffn,noop_mse
+dataset,seed,enc_in,d_model,e_layers,n_test,base_mse,train_mse,base_vs_train_pct,pub_anchor,gate_ok,attn_off_mse,ffn_off_mse,pct_attn,pct_ffn,noop_mse
 ETTh1,123,7,256,2,2785,0.390091,0.390091,+0.00,0.386,True,0.404360,0.419072,3.7,7.4,0.390091
 ETTm1,123,7,128,2,11425,0.341894,0.341894,+0.00,0.334,True,0.369393,0.372862,8.0,9.1,0.341894
 Weather,123,21,512,3,10444,0.175948,0.175948,-0.00,0.174,True,0.226153,0.200738,28.5,14.1,0.175948
