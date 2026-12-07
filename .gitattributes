@@ -1,2 +1,0 @@
-# store and check out every file byte for byte (MANIFEST.csv lists md5 sums; some upstream files use CRLF)
-* -text
