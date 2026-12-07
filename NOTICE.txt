@@ -1,0 +1,13 @@
+This repository contains our code and the per-run result files (CSV/JSON) behind the paper
+"Tokenization and Architecture Jointly Allocate Component Roles in Time Series Transformers"
+(NeurIPS 2026). The code trains and probes PatchTST, iTransformer and CATS and recomputes the paper's
+tables from the result files; code/setup_upstream.sh adds the upstream model code that it builds on.
+
+Not included:
+  - model checkpoints (*.pth): retrain them with the training scripts listed in README.md
+  - forecasting datasets: see "Data" in README.md
+  - cached layer activations: the probing scripts regenerate them
+  - run logs and internal working notes
+
+See README.md for setup and usage, THIRD_PARTY_NOTICES.md for the upstream repositories and their
+licenses, and MANIFEST.csv for the file inventory with md5 checksums.

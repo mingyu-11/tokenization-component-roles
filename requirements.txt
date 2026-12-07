@@ -1,0 +1,10 @@
+# Python 3.10; versions used for the paper
+torch==2.0.1              # CUDA 11.8 build
+numpy==1.25.2
+pandas==1.5.3
+scipy==1.15.3
+scikit-learn==1.2.2
+matplotlib==3.7.0
+einops==0.8.2
+reformer_pytorch==1.4.4   # only for the Reformer variants shipped with iTransformer
+tqdm
