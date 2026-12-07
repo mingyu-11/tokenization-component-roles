@@ -1,4 +1,4 @@
-"""Build 9-run-mean CSVs for 4 architectures from the per-run probing results.
+"""Step 1: Build 9-run-mean CSVs for 4 architectures from the per-run probing results.
 
 For each architecture, produces:
     {arch}_classification_9run.csv
@@ -7,7 +7,7 @@ For each architecture, produces:
 Each CSV has columns: dataset, layer, <task1>, <task2>, ...
 Each cell = mean accuracy across 9 runs (3 model seeds * 3 probe seeds).
 
-Inputs (Appendix F): by default the shipped per-run files, Solar rows included:
+Inputs: by default the shipped per-run files, Solar rows included:
 results/01_patchtst_main/patchtst_3x3_probing_perrun.csv, results/02_patchtst_noattn/
 noattn_ablated_probing_perrun.csv, results/04_itransformer/itransformer_3x3_probing_perrun.csv and
 results/05_cats/cats_3x3_probing_perrun.csv. With PROBING_RESULTS_ROOT set, the per-dataset JSONs that the probing drivers
@@ -59,7 +59,7 @@ DATASETS = ['ETTm1','ETTm2','ETTh1','ETTh2','Weather','Electricity','Solar','Tra
 def load_patchtst(arch_prefix, dataset):
     """patchtst_{ds}_3x3.json or patchtst_noattn_{ds}_3x3.json.
     Structure: {model_42, model_123, model_456}->{probe_42,probe_123,probe_456}
-               ->{classification|controls}->{'layer|task': val}
+               ->{classification|controls}->{'layer|task': value}
     """
     path = find_input('PatchTST', f"{arch_prefix}_{dataset}_3x3.json")
     if path is None:
@@ -90,7 +90,7 @@ def load_patchtst(arch_prefix, dataset):
 
 def load_itransformer(dataset):
     """itransformer_{ds}_cs{42,123,456}_probing.json
-    Structure: {'42','123','456'} -> {'classification'|'controls'} -> {layer: {task: val}}
+    Structure: {'42','123','456'} -> {'classification'|'controls'} -> {layer: {task: value}}
     cs in filename = model seed; inner key = probe seed.
     """
     runs = []

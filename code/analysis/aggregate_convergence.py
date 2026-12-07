@@ -1,15 +1,14 @@
 #!/usr/bin/env python
-"""Probe convergence on the main PatchTST checkpoints (Appendix E.1, Table 30).
+"""Probe convergence on the main PatchTST checkpoints.
 
 Reads the per-run test-accuracy curves (one value every 500 steps) for 3 model seeds x 3 probe seeds:
 results/09_probe_diagnostics/convergence/convergence_3x3_curves.json holds them as [dataset][model seed]; in a
 folder without it, the per-seed files are read,
   ETTm1: convergence_3x3_ms{42,123,456}_curves.json
   ETTh1, Weather, Electricity: convergence_3x3_<dataset>_ms{42,123,456}_curves.json
-takes the best accuracy up to each step count (1k to 80k), and prints the 9-run means of ETTm1 (Table 30,
-top), the FFN delta minus the attention delta on the other datasets (Table 30, bottom), which component
-leads at each step count, the 30k-to-80k changes quoted in Appendix E.1, and the gap between the 30k
-column and the main 9-run probes. Values are rounded half up to 0.1 for printing.
+takes the best accuracy up to each step count (1k to 80k), and prints the 9-run means of ETTm1, the FFN
+delta minus the attention delta on the other datasets, which component leads at each step count, the
+changes from 30k to 80k steps, and the gap between the 30k column and the main 9-run probes. Values are rounded half up to 0.1 for printing.
 
 Usage: python code/analysis/aggregate_convergence.py [--results results]
 """
@@ -68,17 +67,17 @@ def main():
     M = {ds: load(folder, ds) for ds in DATASETS}
     d = lambda m, t, s: (m[('1a_attn', t, s)] - m[('embed', t, s)], m[('1b_ffn', t, s)] - m[('1a_attn', t, s)])
 
-    print('Table 30, top: ETTm1 probing accuracy (9-run mean) by probe steps')
+    print('ETTm1 probing accuracy (9-run mean) by probe steps')
     print(f'{"point":8s} {"task":18s} ' + ' '.join(f'{s // 1000:>5d}k' for s in STEPS))
     for t in TASKS:
         for p in POINTS:
             print(f'{p:8s} {t[:-3]:18s} ' + ' '.join(f'{r1(M["ETTm1"][(p, t, s)]):6.1f}' for s in STEPS))
-    print('\nTable 30, bottom: FFN delta minus Attn delta (pp; positive: the FFN leads)')
+    print('\nFFN delta minus Attn delta by probe steps (pp; positive: the FFN leads)')
     for ds in DATASETS[1:]:
         for t in TASKS:
             print(f'{ds:12s} {t[:-3]:18s} ' + ' '.join(f'{r1(d(M[ds], t, s)[1] - d(M[ds], t, s)[0]):+6.1f}' for s in STEPS))
 
-    print('\nAppendix E.1')
+    print('\nLeading component by step, and changes from 30k to 80k steps')
     for ds in DATASETS:
         m = M[ds]
         lead = {t: ''.join('F' if d(m, t, s)[1] > d(m, t, s)[0] else 'A' for s in STEPS) for t in TASKS}

@@ -1,4 +1,4 @@
-"""Step 4: Paired t-test + Cohen's d for selectivity gains (Appendix F: Table 32 and the text above it).
+"""Step 4: Paired t-test + Cohen's d for selectivity gains.
 
 For PatchTST (primary), test whether task selectivity at 1b_ffn
 is significantly higher than at embed, across 8 datasets (Solar excluded).

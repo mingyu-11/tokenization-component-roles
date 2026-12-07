@@ -1,5 +1,5 @@
 # Adapted from scripts/PatchTST/weather.sh of PatchTST (https://github.com/yuqinie98/PatchTST, Apache
-# License 2.0; see code/PatchTST_supervised/LICENSE). Changed for this release: data path, model_id and enc_in for Solar, patience and batch size.
+# License 2.0; see code/PatchTST_supervised/LICENSE). Changed for this release: data path, model_id, enc_in and training settings for Solar.
 if [ ! -d "./logs" ]; then
     mkdir ./logs
 fi

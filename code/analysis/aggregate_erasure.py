@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""Feature-level erasure in frozen PatchTST (Appendix I, Table 42).
+"""Feature-level erasure in frozen PatchTST.
 
 Reads results/15_feature_erasure/feature_erasure_perseed.csv (one row per dataset, model seed and constructed
 task; in a folder without it, the per-process files feature_erasure_perseed_<tag>.csv)
 and prints, per (dataset, task) as means over the 3 model seeds: the share of dimensions INLP removes,
 the probe accuracy before and after erasure, the share of representation energy removed by erasure and by
 the random-label control, and the cost difference (MSE increase per unit of removed energy, erasure minus
-control) with its sample std. Then the numbers quoted in the text of Appendix I.
+control) with its sample std. Then summary numbers for the d_model = 128 datasets.
 
 Usage: python code/analysis/aggregate_erasure.py [--results results]
 """
@@ -37,7 +37,7 @@ def main():
                 if k not in ('dataset', 'task'):
                     runs[(r['dataset'], r['task'])][k].append(float(v))
 
-    print('Table 42 (Removed %, Probe %, Energy % erasure / control, cost difference +- sample std)')
+    print('Erasure per (dataset, task) (Removed %, Probe %, Energy % erasure / control, cost difference +- sample std)')
     rows = {}
     for k in ORDER:
         a = runs[k]
@@ -53,7 +53,7 @@ def main():
               + (f'   ({r["capped"]} of 3 runs at the iteration cap)' if r['capped'] else ''))
 
     big = {k: r for k, r in rows.items() if k[0] != 'ETTh1'}      # d_model = 128
-    print('\nAppendix I, d_model = 128 (ETTm1, Weather, Electricity)')
+    print('\nd_model = 128 (ETTm1, Weather, Electricity)')
     print(f'  removed: {rnd(min(r["removed"] for r in big.values()), "1"):.0f} to '
           f'{rnd(max(r["removed"] for r in big.values()), "1"):.0f}%')
     capped = [k for k, r in big.items() if r['capped']]

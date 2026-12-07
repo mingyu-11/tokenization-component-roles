@@ -74,7 +74,6 @@ code/
 results/                    the data behind the paper's numbers, one folder per experiment (see results/README.md)
 LICENSE                     MIT License of our code
 THIRD_PARTY_NOTICES.md      upstream repositories and licenses
-MANIFEST.csv                every file with its size and md5
 ```
 
 The code trains and probes PatchTST, iTransformer and CATS, and the scripts in `code/analysis/` recompute the
@@ -119,6 +118,8 @@ without overwriting ours. It needs `git` and `bash`.
 | CATS, seeds 42/123/456 | `train_multi_seed.py` | `checkpoints_3seeds/` (the training script writes `checkpoints/`; rename or link it) |
 
 The settings of each model are in `results/hyperparameters/baseline_hyperparameters.md`.
+`run_patchtst_probing.py` holds what the two PatchTST drivers share (data preparation, tasks and
+representation extraction); run on its own, it uses an earlier single-run probe protocol.
 
 **Probing.** Each driver probes 3 model seeds x 3 probe seeds and writes into `results/` in its own folder.
 - in `code/PatchTST_supervised`: `python run_patchtst_probing_3x3.py --datasets ETTm1 ETTh1 --gpu 0`
@@ -127,25 +128,26 @@ The settings of each model are in `results/hyperparameters/baseline_hyperparamet
 
 **Recomputing the tables.** From the repository root, `python code/analysis/<script>.py` reads `results/` and
 needs no arguments; run `code/analysis/selectivity/` in order, `build_9run_csvs.py` first.
-`data_quality_tables.py` reads the datasets.
+`data_quality_tables.py` reads the datasets instead (`--data_dir`).
 
 ## Probing conventions
 
-- Linear probe on frozen activations at the embedding (`embed`) and after each attention (`la_attn`) and
-  FFN (`lb_ffn`) sub-layer of layer l; Adam with learning rate 1e-3, batch size 32,768, 30k steps,
+- Linear probe on frozen activations at the embedding (`embed`) and after the attention (`{l}a_attn`) and
+  FFN (`{l}b_ffn`) sub-layer of each layer l; Adam with learning rate 1e-3, 30k steps,
   evaluated every 500 steps. Every probing number that this repository recomputes is the best test accuracy
   over the probe's training trajectory, except the INLP probe accuracies of the erasure experiment; in the
-  per-run files with three read-outs it is the column `acc_best_test`.
+  per-run files with two read-outs it is the column `acc_best_test`.
 - 3 model seeds x 3 probe seeds = 9 runs per (dataset, layer, task). Layer-1 deltas:
   `Attn delta = Acc(1a_attn) - Acc(embed)`, `FFN delta = Acc(1b_ffn) - Acc(1a_attn)`; the constructed-task
   value averages volatility, diff energy and spectral entropy.
-- `code/analysis/aggregate_probing_tables.py` recomputes the probing tables, the component-role figure and the
-  concatenation adapter from the per-run files, with the paper's rounding recipe, and prints the Informer
-  deltas stored in `results/06_informer`. `aggregate_knockout.py`, `aggregate_intertoken.py`,
-  `aggregate_random_label_control.py`, `aggregate_convergence.py`, `aggregate_erasure.py`, `selectivity/` and
-  `aggregate_additional_targets.py` do the same for the knockout, inter-token, random-label, convergence,
-  erasure, selectivity and additional-target tables; `data_quality_tables.py` computes the data-quality tables
-  and the label balance from the datasets.
+- `code/analysis/aggregate_probing_tables.py` recomputes the probing tables, the component-role figure, the
+  concatenation adapter and the cross-horizon check from the per-run files, with the paper's rounding
+  recipe, and prints the Informer deltas stored in `results/06_informer`. `aggregate_patching.py`,
+  `aggregate_knockout.py`, `aggregate_intertoken.py`, `aggregate_random_label_control.py`,
+  `aggregate_convergence.py`, `aggregate_erasure.py`, `selectivity/` and `aggregate_additional_targets.py` do
+  the same for the activation-patching, knockout, inter-token, random-label, convergence, erasure,
+  selectivity and additional-target tables; `data_quality_tables.py` computes the data-quality tables and
+  the label balance from the datasets.
 
 ## Citation
 

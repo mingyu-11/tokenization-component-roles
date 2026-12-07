@@ -1,9 +1,9 @@
-"""Step 2: Compute PatchTST selectivity (Appendix F; the selectivity columns of Table 32).
+"""Step 2: Compute PatchTST selectivity.
 
 selectivity(dataset, layer, task) = real_acc(dataset, layer, task)
                                   - control_random(dataset, layer)
 
-Aggregate across 8 datasets (Solar excluded; Section 4, Appendix C.3):
+Aggregate across 8 datasets (Solar excluded):
     ETTm1, ETTm2, ETTh1, ETTh2, Weather, Electricity, Traffic, Exchange.
 
 Outputs:

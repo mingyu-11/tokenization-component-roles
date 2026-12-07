@@ -74,7 +74,7 @@ DATASET_CONFIGS = {
 }
 
 # =============================================================================
-# Tasks (same as v1)
+# Tasks on each variate token (the variate's lookback series)
 # =============================================================================
 
 def vtask_trend_direction(s):

@@ -9,5 +9,5 @@ Not included:
   - cached layer activations: the probing scripts regenerate them
   - run logs and internal working notes
 
-See README.md for setup and usage, THIRD_PARTY_NOTICES.md for the upstream repositories and their
-licenses, and MANIFEST.csv for the file inventory with md5 checksums.
+See README.md for setup and usage, and THIRD_PARTY_NOTICES.md for the upstream repositories and their
+licenses.

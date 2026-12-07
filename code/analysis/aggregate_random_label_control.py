@@ -1,10 +1,11 @@
 #!/usr/bin/env python
-"""Random-label control (Appendix B.8, Table 19): accuracy of the probe trained on random 4-class labels
+"""Random-label control: accuracy of the probe trained on random 4-class labels
 (task `control_random`; chance 25.0).
   * top block: PatchTST per dataset and probing point, 9-run mean and std of the PatchTST summary
     (3 model seeds x 3 probe seeds);
-  * bottom block: for each model of Figure 3 and Table 3, the mean, std (population) and range of its
-    9-run cell means over the 8 datasets and its probing points (Layer 1 only for NoAttn from scratch).
+  * bottom block: for each model (PatchTST, the two PatchTST-NoAttn models, PatchTST at P=1, iTransformer
+    and CATS), the mean, std (population) and range of its 9-run cell means over the 8 datasets and its
+    probing points (Layer 1 only for NoAttn from scratch).
 Solar is excluded.
 
 Usage: python code/analysis/aggregate_random_label_control.py [--results results]

@@ -29,7 +29,7 @@ files; the 8-dataset results leave them out.
 - `*_perrun.csv`: probing, one row per probe run (dataset, model seed, probe seed and, where given, layer and
   task), accuracy in % (R^2 for `reg_*`). In folders 04 and 05 one file holds the classification, regression and
   control files that the probing drivers write. The per-run files of 02 (from scratch), 03 (concatenation
-  adapter), 12 and 13 hold three read-outs of each probe's training trajectory. `acc_best_test` is the best test accuracy over the
+  adapter), 12 and 13 hold two read-outs of each probe's training trajectory. `acc_best_test` is the best test accuracy over the
   trajectory, the read-out that the other per-run files hold and the summaries use. Outside folder 13,
   `acc_at_30k` (the last step) was rounded twice, to 0.01 and then to 0.1, so it can be 0.1 too high; for this
   reason it is 0.1 above `acc_best_test` in thirteen rows.
@@ -61,7 +61,7 @@ files; the 8-dataset results leave them out.
   multi-scale ratio.
 - **Knockout (14).** Each per-seed file holds the no-op check; `qi` in `knockout_cats_perseed.csv` is the
   query-independence setting of the CATS checkpoint. `knockout_patchtst_sweep_perseed.csv` is a separate P = 1 run
-  with another test batch size, on ETTh1, ETTm1 and Weather.
+  on ETTh1, ETTm1 and Weather.
 - **Erasure (15).** The main columns are `D_over_d` (share of dimensions removed), `inlp_acc_before` and
   `inlp_acc_after` (probe accuracy before and after erasure), `energy_real_inlp` and `energy_rand_inlp` (energy
   removed by the erasure and by the random control) and `norm_diff` (cost difference); the other columns are

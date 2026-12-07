@@ -1,11 +1,16 @@
 #!/usr/bin/env python
 """
-run_patchtst_probing.py — PatchTST 15-Task Layer-wise Probing × 8 Datasets
+run_patchtst_probing.py — shared PatchTST probing code, and an earlier single-run driver
 
-Trains PatchTST on 8 datasets, extracts layer representations via hooks,
-and probes them with 15 temporal property tasks (12 cls + 3 reg + controls).
+Holds what run_patchtst_probing_3x3.py and run_patchtst_probing_modelseed.py share: data preparation,
+the dataset settings, the 15 temporal property tasks (12 cls + 3 reg) and the random-label control, and
+the hook-based extraction of layer representations.
 
-Output:
+Run on its own, it trains PatchTST on the given datasets and probes each checkpoint once with an earlier
+probe protocol (5k steps, final test accuracy) that the paper does not use; the paper's 9 runs come from
+run_patchtst_probing_3x3.py.
+
+Output (run on its own):
   results/patchtst_probing_classification.csv
   results/patchtst_probing_regression.csv
   results/patchtst_probing_controls.csv
@@ -13,7 +18,7 @@ Output:
 
 Usage:
   python run_patchtst_probing.py --datasets ETTm1 --gpu 0
-  python run_patchtst_probing.py --datasets ETTm1 ETTm2 ETTh1 ETTh2 Weather Electricity Solar Traffic
+  python run_patchtst_probing.py --datasets ETTm1 ETTm2 ETTh1 ETTh2 Weather Electricity Traffic Exchange Solar
   python run_patchtst_probing.py --probe_only --datasets ETTm1
 """
 
@@ -122,7 +127,7 @@ def prepare_all_datasets(src_dir, dst_dir, requested):
 
 
 # =============================================================================
-# 2. DATASET CONFIGURATIONS (from official PatchTST scripts)
+# 2. DATASET CONFIGURATIONS (official PatchTST scripts; Exchange and Solar: scripts/PatchTST/exchange.sh, solar.sh)
 # =============================================================================
 
 DATASET_CONFIGS = {
@@ -473,11 +478,10 @@ class RegressionProbe(nn.Module):
 
 
 def train_cls_probe(reps, labels, n_classes, n_epochs=5000, lr=1e-3, batch_size=2048):
-    """Train linear classification probe. Returns test accuracy (%).
+    """Train a linear classification probe with the earlier single-run protocol. Returns the final test
+    accuracy (%).
 
-    Uses 5000 epochs with batch_size=2048 for proper convergence.
-    The linear probe needs many iterations because the training set is large
-    (~168K samples) and each epoch samples only one mini-batch.
+    Each of the n_epochs steps trains on a random draw from the 80% training part.
     """
     N = reps.shape[0]
     n_train = int(N * 0.8)
@@ -578,7 +582,7 @@ class PatchTSTExtractor:
         encoder = backbone.encoder  # TSTEncoder
         n_layers = len(encoder.layers)
 
-        # --- Raw patches: pre-hook on W_P to capture input ---
+        # --- Patches: a pre-hook on W_P captures its input, the RevIN-normalized patches the labels use ---
         def patch_pre_hook(module, args):
             # W_P input: [bs, nvars, patch_num, patch_len]
             x = args[0]
@@ -633,7 +637,7 @@ class PatchTSTExtractor:
                 if total_seq >= max_seq:
                     break
 
-        # --- Combine raw patches ---
+        # --- Combine the captured patches ---
         # Each element: [bs, nvars, patch_num, patch_len]
         patches = torch.cat(self._raw_patches, dim=0)  # [total_bs, nvars, pn, pl]
         patches = patches.reshape(-1, patches.shape[2], patches.shape[3])  # [N_seq, pn, pl]

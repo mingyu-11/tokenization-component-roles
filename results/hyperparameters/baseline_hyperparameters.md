@@ -42,13 +42,13 @@ Each variate's whole input series is one token; attention runs across variates. 
 Encoder removed (`e_layers = 0`); only the cross-attention decoder is used. Same width and depth on every
 dataset: `d_model = 256`, `n_heads = 32`, `d_layers = 3`, `d_ff = 512`; `patch_len = stride = 48` for ETTh1 and
 ETTh2, and 24 for the other datasets. Following the official scripts, the query-independence option (on for
-ETTm2, ETTh2 and Traffic), the batch size, the number of epochs and the learning-rate schedule also vary by
+ETTm2, ETTh2 and Traffic), the number of epochs and the learning-rate schedule also vary by
 dataset (`code/CATS/train_multi_seed.py`); Exchange, which the scripts do not cover, uses the ETTm1 settings.
 
 ## Informer (auxiliary, 4 datasets)
 
 One setting for every dataset: `d_model = 512`, `n_heads = 8`, `e_layers = 2`, `d_layers = 1`,
-`d_ff = 2048`, ProbSparse factor 3, `seq_len = 96`, `label_len = 48`, batch size 128, learning rate
+`d_ff = 2048`, ProbSparse factor 3, `seq_len = 96`, `label_len = 48`, learning rate
 1e-4, 10 epochs (2 for Weather). There is no patching: each token is one time step embedded by a
 circular Conv1d (kernel size 3) over all variates plus time-feature and positional embeddings. No RevIN.
 

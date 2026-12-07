@@ -3,7 +3,7 @@
 CATS Multi-Seed Training: 3 seeds × 9 datasets
 Seeds: 42, 123, 456
 Datasets: ETTm1, ETTm2, ETTh1, ETTh2, Weather, Electricity, Traffic, Exchange (the 8 main datasets)
-and Solar (Appendix C.3)
+and Solar
 
 Checkpoints saved to: ./checkpoints/{setting}_seed{seed}/checkpoint.pth (the probing script reads
 ./checkpoints_3seeds/; rename or link the folder)
@@ -25,7 +25,7 @@ sys.path.insert(0, str(CATS_ROOT))
 from exp.exp_main import Exp_Main
 
 # =========================================================================
-# Official configs (pred_len=96, matching *_96_input.sh scripts)
+# Configs (pred_len=96): the upstream *_96_input.sh settings; Exchange and Solar have no upstream script
 # =========================================================================
 CONFIGS = {
     'ETTm1': dict(

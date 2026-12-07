@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""Layer-1 deltas per (dataset, task) for the additional probing targets (Appendix B.11, Table 22).
+"""Layer-1 deltas per (dataset, task) for the additional probing targets.
 
 Conventions:
   per-run value = acc_best_test (best test accuracy over the probe's training trajectory);
   embed_acc, attn_acc, ffn_acc = 9-run mean accuracy at embed, 1a_attn and 1b_ffn;
   attn_delta = 1a_attn - embed; ffn_delta = 1b_ffn - 1a_attn, averaged over the 9 runs
   (3 model seeds x 3 probe seeds);
-  +/- of Table 22 (Appendix B) = sqrt(s_a^2 + s_b^2), where s_a and s_b are the population stds of the
+  +/- = sqrt(s_a^2 + s_b^2), where s_a and s_b are the population stds of the
   two probing points over the 9 runs, each rounded to 0.1 (columns attn_delta_pm, ffn_delta_pm);
   also given: the sample std of the per-run deltas and d_z = mean / that std (*_delta_sd, *_dz);
   d_z is left empty when that std is 0 (the same delta in every run).
@@ -116,13 +116,14 @@ if __name__ == '__main__':
             w.writeheader(); w.writerows(rows)
         print(f'wrote {out_csv} ({len(rows)} rows)\n')
 
+    dz = lambda x: f'{x:+5.2f}' if math.isfinite(x) else '    -'     # '-': the same delta in every run
     for task in TASKS:
         print(f'=== {task} ===')
         ds_rows = [(ds, s[task]) for ds, s in summary.items() if task in s]
         for ds, r in ds_rows:
             print(f'  {ds:12s} n={r["n"]:2d} embed {r["embed"]:5.1f} (chance {r["chance"]:4.1f}) '
-                  f'| attn {r["d_attn"]:+6.2f}±{r["d_attn_pm"]:3.1f} (per-run sd {r["d_attn_sd"]:4.2f}, dz {r["dz_attn"]:+5.2f}) '
-                  f'| ffn {r["d_ffn"]:+6.2f}±{r["d_ffn_pm"]:3.1f} (per-run sd {r["d_ffn_sd"]:4.2f}, dz {r["dz_ffn"]:+5.2f})')
+                  f'| attn {r["d_attn"]:+6.2f}±{r["d_attn_pm"]:3.1f} (per-run sd {r["d_attn_sd"]:4.2f}, dz {dz(r["dz_attn"])}) '
+                  f'| ffn {r["d_ffn"]:+6.2f}±{r["d_ffn_pm"]:3.1f} (per-run sd {r["d_ffn_sd"]:4.2f}, dz {dz(r["dz_ffn"])})')
         if len(ds_rows) >= 2:
             ma = st.mean(r['d_attn'] for _, r in ds_rows)
             mf = st.mean(r['d_ffn'] for _, r in ds_rows)

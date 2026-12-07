@@ -1,10 +1,10 @@
-"""Step 3: Cross-architecture selectivity (iTransformer, CATS, PatchTST-NoAttn; Appendix F, Tables 33 and 34).
+"""Step 3: Cross-architecture selectivity (iTransformer, CATS, PatchTST-NoAttn).
 
 For each architecture, computes:
   - Per-(dataset, layer, task) selectivity = real_acc - control_random
   - 8-dataset aggregate (Solar excluded, Exchange included)
   - Layer 1 a-block delta and b-block delta vs embed
-Also prints the CATS within-Q trajectory (Table 34 and the footnote of Table 33).
+Also prints the CATS within-Q trajectory.
 
 Outputs:
   selectivity_{arch}_per_dataset.csv
@@ -133,7 +133,7 @@ def layer1_deltas(agg_sel, agg_raw, a_layer, b_layer, task_list):
 
 
 def cats_q_side(sel):
-    """CATS within-Q trajectory (Table 34): constructed-task selectivity at each query-side sub-layer, mean over
+    """CATS within-Q trajectory: constructed-task selectivity at each query-side sub-layer, mean over
     the 8 datasets and the 3 tasks, rounded half up to 0.01; each sub-layer delta is the difference of the
     rounded column, as in the paper."""
     sub = sel[sel['dataset'].isin(DATASETS_8)]

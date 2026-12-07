@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-"""Inter-token task Layer-1 deltas across architectures (Appendix B.10, Table 21), 8-dataset mean (Solar excluded).
+"""Inter-token task Layer-1 deltas across architectures, 8-dataset mean (Solar excluded).
 
 Attn delta = 1a_attn - embed and FFN delta = 1b_ffn - 1a_attn on the 9-run mean accuracy of each task,
 computed from the per-run files (means not rounded before the difference); printed values are rounded half up.
 For CATS the first difference, 1a_cross (query side) - embed (key/value side), is a side switch rather
-than a layer transition (see results/README.md), so Table 21 gives the accuracy after
-cross-attention instead (column attn_acc, empty for the other models).
+than a layer transition (see results/README.md), so the accuracy after cross-attention is given
+instead (column attn_acc, empty for the other models).
 
 Usage: python code/analysis/aggregate_intertoken.py [--results results]
 Writes results/07_intertoken_tasks/intertoken_layer1_deltas_8ds.csv.
@@ -29,7 +29,7 @@ def run_means(path):
 
 
 def r1(x):
-    """Rounding half up to 0.1; a small negative delta keeps its sign (-0.0), as in Table 21."""
+    """Rounding half up to 0.1; a small negative delta keeps its sign (-0.0)."""
     return Decimal(repr(round(x, 9))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
 
 

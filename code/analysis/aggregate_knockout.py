@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Component knockout summary (Appendix H, Table 40): MSE rise (%) when the attention or the FFN output is
+"""Component knockout summary: MSE rise (%) when the attention or the FFN output is
 zeroed in all layers of a frozen model, for PatchTST, iTransformer and CATS on 8 datasets x 3 seeds.
 
 Inputs (per-seed CSVs in results/14_component_knockout/): knockout_patchtst_perseed.csv,
@@ -9,10 +9,10 @@ Ratio = mean attention rise over datasets / mean FFN rise over datasets. The lea
 check recomputes both orderings (FFN rise PatchTST > iTransformer > CATS; ratio PatchTST < iTransformer
 < CATS) on each 7-dataset subset.
 
-The second table is Table 41, PatchTST at P = 1 and P = 16: P = 1 from knockout_patchtst_p1_perseed.csv
+The second table is PatchTST at P = 1 and P = 16: P = 1 from knockout_patchtst_p1_perseed.csv
 (ETTh1, ETTm1, Exchange) and from knockout_patchtst_sweep_perseed.csv (Weather); P = 16 from
-knockout_patchtst_perseed.csv. The ETTh1 and ETTm1 runs of knockout_patchtst_sweep_perseed.csv, quoted in the caption of
-Table 41, are printed separately (that run used a different test batch size).
+knockout_patchtst_perseed.csv. The ETTh1 and ETTm1 runs of knockout_patchtst_sweep_perseed.csv are printed
+separately.
 
 Usage: python code/analysis/aggregate_knockout.py [--results results/14_component_knockout] [--out <dir>]
 Writes knockout_8ds_summary.csv and knockout_8ds_summary.json to --out (default: the --results folder).
@@ -121,10 +121,10 @@ def patch_length_table(results):
         return f'{st.mean(a):+6.1f}{s(a)} {st.mean(f):+6.1f}{s(f)} (n={len(v)})'
 
     dss = ['ETTh1', 'ETTm1', 'Weather', 'Exchange']
-    print('\nTable 41, PatchTST knockout at P = 1 and P = 16: attn_off % / FFN_off % (mean ± sample std over seeds)')
+    print('\nPatchTST knockout at P = 1 and P = 16: attn_off % / FFN_off % (mean ± sample std over seeds)')
     for P in (1, 16):
         print(f'P={P:2d} ' + ' | '.join(f'{ds}: {fmt(cells[(P, ds)])}' for ds in dss if (P, ds) in cells))
-    print('separate P = 1 run, ETTh1 and ETTm1 (other test batch size): ' + ' | '.join(f'{ds}: {fmt(v)}' for ds, v in sweep_p1.items()))
+    print('separate P = 1 run, ETTh1 and ETTm1: ' + ' | '.join(f'{ds}: {fmt(v)}' for ds, v in sweep_p1.items()))
 
 
 if __name__ == '__main__':

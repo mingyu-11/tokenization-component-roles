@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Statistics of the PatchTST probe sample computed from the datasets alone (no model needed).
-  * Volatility quartile boundaries and the share of near-zero-variance patches (Appendix C.1, Table 25),
-    and the mean inter-channel correlation (Appendix C.2, Table 26): data_quality_tables.json.
+  * Volatility quartile boundaries and the share of near-zero-variance patches, and the mean
+    inter-channel correlation: data_quality_tables.json.
   * Label distributions and majority-class rates of the intra- and inter-token tasks, including the
-    dominant_period majority rates (Table 9 and Appendix A, "Labels"): label_balance.json.
+    dominant_period majority rates: label_balance.json.
 The probe sample is that of PatchTST: the first 5,000 channel-sequences of the test split (input length 336),
 RevIN without affine parameters, end replication padding of 8 steps, and 42 patches of 16 points (stride 8).
 

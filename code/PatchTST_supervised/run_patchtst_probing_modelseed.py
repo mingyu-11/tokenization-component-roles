@@ -21,7 +21,7 @@ Output:
 
 Usage:
   python run_patchtst_probing_modelseed.py --datasets ETTm1 --gpu 0
-  python run_patchtst_probing_modelseed.py --datasets ETTm1 ETTm2 ETTh1 ETTh2 Weather Electricity Solar Traffic
+  python run_patchtst_probing_modelseed.py --datasets ETTm1 ETTm2 ETTh1 ETTh2 Weather Electricity Traffic Exchange Solar
   python run_patchtst_probing_modelseed.py --probe_only --datasets ETTm1  # skip training
 """
 

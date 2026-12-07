@@ -5,9 +5,10 @@ run_patchtst_probing_3x3.py — 3 Model Seeds × 3 Probe Seeds = 9 Runs
 Loads existing checkpoints (trained with model_seed 42/123/456),
 runs probing with probe_seed 42/123/456 for each.
 
-All 9 runs use the probe protocol of Section 3.4. Results of an earlier run of this
-script are reused, except probe seed 42 when run_patchtst_probing_modelseed.py has
-probed (an older 5k-step protocol, not used in the paper); that seed is re-run.
+All 9 runs use the 30k-step probe protocol. Per-dataset results that an earlier run of this script
+saved (patchtst_<dataset>_3x3.json in --output_dir) are reused, except probe seed 42 when
+run_patchtst_probing_modelseed.py has probed that dataset (an older 5k-step protocol, not used in
+the paper); that seed is re-run.
 
 Output:
   results/3x3_probing_perrun.csv     — all 9 runs per dataset
@@ -376,9 +377,9 @@ def main():
 
         ms_results = OrderedDict()
 
-        # Load existing 3x3 results to reuse probe_seed=123, 456 (NEW method)
-        # Skip reusing probe_seed=42 if it was loaded from the old modelseed JSON
-        # (old method: 5k steps / batch 256 / final acc). Re-run with NEW method.
+        # Load existing 3x3 results to reuse probe seeds 123 and 456 (30k-step protocol).
+        # Probe seed 42 is re-run when the modelseed JSON exists, since that seed may come from
+        # the older 5k-step protocol (final accuracy).
         existing_3x3_json = os.path.join(args.output_dir, f'patchtst_{ds}_3x3.json')
         modelseed_json = os.path.join(args.existing_dir,
                                       f'patchtst_{ds}_probing_modelseed.json')
@@ -389,7 +390,7 @@ def main():
                 existing_data = json.load(f)
             print(f"  Loaded existing 3x3 results: {existing_3x3_json}")
             if probe42_is_old:
-                print(f"  probe_seed=42 was from OLD method — will re-run with NEW method")
+                print(f"  probe_seed=42 may come from the older 5k-step protocol; re-running it")
 
         for model_seed in MODEL_SEEDS:
             print(f"\n  --- model_seed={model_seed} ---")
@@ -406,11 +407,11 @@ def main():
             probe_results = {}
             missing_seeds = list(PROBE_SEEDS)
 
-            # Reuse NEW-method probe seeds from existing 3x3 JSON
+            # Reuse probe seeds from the existing 3x3 JSON (30k-step protocol)
             if existing_data and f'model_{model_seed}' in existing_data:
                 ms_data = existing_data[f'model_{model_seed}']
-                # Reuse probe_seed=123, 456 (always NEW method in 3x3 JSON)
-                # Also reuse probe_seed=42 ONLY if it wasn't from the old modelseed JSON
+                # Probe seeds 123 and 456 always come from this script; probe seed 42 only
+                # when there is no modelseed JSON
                 reusable_seeds = [123, 456] if probe42_is_old else [42, 123, 456]
                 for ps in reusable_seeds:
                     key = f'probe_{ps}'
