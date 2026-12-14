@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# written by the training and probing scripts (datasets and checkpoints are not redistributed)
+dataset/
+checkpoints*/
+*.pth
+code/**/results/
+logs/
+test_results/
+result.txt

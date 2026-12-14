@@ -1,0 +1,7 @@
+model,cells,probing_points,mean,std,min,max
+PatchTST,56,1a_attn 1b_ffn 2a_attn 2b_ffn 3a_attn 3b_ffn embed,25.3155,0.0914,25.1444,25.5778
+"NoAttn, ablated",56,1a_attn 1b_ffn 2a_attn 2b_ffn 3a_attn 3b_ffn embed,25.3208,0.0840,25.1556,25.4889
+"NoAttn, from scratch",24,1a_attn 1b_ffn embed,25.3065,0.0741,25.1778,25.5444
+PatchTST (P=1),56,1a_attn 1b_ffn 2a_attn 2b_ffn 3a_attn 3b_ffn embed,25.3978,0.0641,25.2667,25.5111
+iTransformer,56,1a_attn 1b_ffn 2a_attn 2b_ffn 3a_attn 3b_ffn 4a_attn 4b_ffn embed norm,25.6141,0.2592,25.1778,26.3778
+CATS,56,1a_cross 1b_ffn 2a_cross 2b_ffn 3a_cross 3b_ffn embed,25.3333,0.2018,25.1000,26.0222

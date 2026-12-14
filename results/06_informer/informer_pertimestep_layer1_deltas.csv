@@ -1,0 +1,5 @@
+dataset,attn_delta_mean,attn_delta_std,ffn_delta_mean,ffn_delta_std,ffn_to_attn_ratio
+ETTh1,3.37,1.21,5.09,1.21,1.51
+ETTm1,1.11,0.78,5.33,1.04,4.79
+Weather,1.71,0.86,5.97,0.96,3.48
+Electricity,-4.54,0.44,-0.94,0.25,-0.21

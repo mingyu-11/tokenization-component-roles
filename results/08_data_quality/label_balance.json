@@ -1,0 +1,258 @@
+{
+ "ETTh1": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   92.36,
+   6.94,
+   0.52,
+   0.18
+  ],
+  "trend_direction_pos": 45.48,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 50.78,
+  "relative_magnitude_pos": 51.31,
+  "trend_consistency_pos": 6.75,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 92.36,
+   "trend_direction": 54.52,
+   "change_point": 70.0,
+   "local_global_trend": 50.78,
+   "relative_magnitude": 51.31,
+   "trend_consistency": 93.25,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "ETTh2": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   84.93,
+   9.96,
+   2.85,
+   2.26
+  ],
+  "trend_direction_pos": 42.28,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 57.04,
+  "relative_magnitude_pos": 51.06,
+  "trend_consistency_pos": 24.01,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 84.93,
+   "trend_direction": 57.72,
+   "change_point": 70.0,
+   "local_global_trend": 57.04,
+   "relative_magnitude": 51.06,
+   "trend_consistency": 75.99,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "ETTm1": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   96.25,
+   2.25,
+   0.83,
+   0.68
+  ],
+  "trend_direction_pos": 49.29,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 52.19,
+  "relative_magnitude_pos": 53.51,
+  "trend_consistency_pos": 39.09,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 96.25,
+   "trend_direction": 50.71,
+   "change_point": 70.0,
+   "local_global_trend": 52.19,
+   "relative_magnitude": 53.51,
+   "trend_consistency": 60.91,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "ETTm2": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   89.88,
+   7.9,
+   1.15,
+   1.07
+  ],
+  "trend_direction_pos": 39.71,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 58.2,
+  "relative_magnitude_pos": 45.51,
+  "trend_consistency_pos": 39.28,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 89.88,
+   "trend_direction": 60.29,
+   "change_point": 70.0,
+   "local_global_trend": 58.2,
+   "relative_magnitude": 54.49,
+   "trend_consistency": 60.72,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "Weather": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   97.82,
+   1.71,
+   0.29,
+   0.19
+  ],
+  "trend_direction_pos": 41.39,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 58.12,
+  "relative_magnitude_pos": 45.21,
+  "trend_consistency_pos": 62.09,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 97.82,
+   "trend_direction": 58.61,
+   "change_point": 70.0,
+   "local_global_trend": 58.12,
+   "relative_magnitude": 54.79,
+   "trend_consistency": 62.09,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "Electricity": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   94.26,
+   5.0,
+   0.34,
+   0.4
+  ],
+  "trend_direction_pos": 46.93,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 52.2,
+  "relative_magnitude_pos": 47.28,
+  "trend_consistency_pos": 3.77,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 94.26,
+   "trend_direction": 53.07,
+   "change_point": 70.0,
+   "local_global_trend": 52.2,
+   "relative_magnitude": 52.72,
+   "trend_consistency": 96.23,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "Exchange": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   98.55,
+   1.34,
+   0.06,
+   0.05
+  ],
+  "trend_direction_pos": 51.46,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 55.64,
+  "relative_magnitude_pos": 53.25,
+  "trend_consistency_pos": 36.69,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 98.55,
+   "trend_direction": 51.46,
+   "change_point": 70.0,
+   "local_global_trend": 55.64,
+   "relative_magnitude": 53.25,
+   "trend_consistency": 63.31,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ },
+ "Traffic": {
+  "n_seq": 5000,
+  "n_patch": 42,
+  "dominant_period_dist": [
+   94.91,
+   4.92,
+   0.14,
+   0.03
+  ],
+  "trend_direction_pos": 49.3,
+  "change_point_pos": 30.0,
+  "local_global_trend_pos": 49.38,
+  "relative_magnitude_pos": 45.48,
+  "trend_consistency_pos": 1.09,
+  "adjacent_similarity_pos": 48.81,
+  "position_quarter_dist": [
+   26.19,
+   23.81,
+   26.19,
+   23.81
+  ],
+  "majority": {
+   "dominant_period": 94.91,
+   "trend_direction": 50.7,
+   "change_point": 70.0,
+   "local_global_trend": 50.62,
+   "relative_magnitude": 54.52,
+   "trend_consistency": 98.91,
+   "adjacent_similarity": 51.19,
+   "position_quarter": 26.19
+  }
+ }
+}

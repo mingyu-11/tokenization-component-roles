@@ -1,0 +1,107 @@
+{
+ "per_architecture": {
+  "PatchTST": {
+   "attn_off_mean": 15.743311022463667,
+   "ffn_off_mean": 35.14791232334181,
+   "ratio": 0.44791596376005804,
+   "ffn_more_relied": 6,
+   "n_ds": 8
+  },
+  "iTransformer": {
+   "attn_off_mean": 18.49115054086784,
+   "ffn_off_mean": 13.993995930107626,
+   "ratio": 1.3213631498266145,
+   "ffn_more_relied": 4,
+   "n_ds": 8
+  },
+  "CATS": {
+   "attn_off_mean": 132.84301852170677,
+   "ffn_off_mean": 6.065435801431215,
+   "ratio": 21.90164447711421,
+   "ffn_more_relied": 0,
+   "n_ds": 8
+  }
+ },
+ "leave_one_dataset_out": [
+  {
+   "dropped": "ETTh1",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.47495974008352565,
+    "iTransformer": 1.3781681443658758,
+    "CATS": 21.30268873683015
+   }
+  },
+  {
+   "dropped": "ETTm1",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.47495586375250043,
+    "iTransformer": 1.4049598059698738,
+    "CATS": 23.35304974706637
+   }
+  },
+  {
+   "dropped": "Weather",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.37296086228782616,
+    "iTransformer": 1.2122757433278908,
+    "CATS": 25.39050784827294
+   }
+  },
+  {
+   "dropped": "Electricity",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.38192393680668896,
+    "iTransformer": 1.3465271259472193,
+    "CATS": 15.159993631080654
+   }
+  },
+  {
+   "dropped": "ETTh2",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.46760217375997043,
+    "iTransformer": 1.3451481624265904,
+    "CATS": 24.063604390536117
+   }
+  },
+  {
+   "dropped": "ETTm2",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.44346890617669815,
+    "iTransformer": 1.2749785248685632,
+    "CATS": 21.74649144115142
+   }
+  },
+  {
+   "dropped": "Exchange",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.6541377904781988,
+    "iTransformer": 1.379900317225881,
+    "CATS": 21.111744250386845
+   }
+  },
+  {
+   "dropped": "Traffic",
+   "ffn_order_holds": true,
+   "ratio_order_holds": true,
+   "ratios": {
+    "PatchTST": 0.3816489958976821,
+    "iTransformer": 1.1897886082915803,
+    "CATS": 23.04036318212423
+   }
+  }
+ ]
+}

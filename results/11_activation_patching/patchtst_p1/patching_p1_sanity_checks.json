@@ -1,0 +1,10 @@
+{
+ "ETTh1": {
+  "hooks_off_maxdiff": 0.0,
+  "self_replace_maxdiff": 0.0
+ },
+ "ETTm1": {
+  "hooks_off_maxdiff": 0.0,
+  "self_replace_maxdiff": 0.0
+ }
+}
